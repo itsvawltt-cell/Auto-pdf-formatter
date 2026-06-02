@@ -1,0 +1,128 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif-logo: "Playfair Display", Georgia, serif;
+  --font-serif-body: "Lora", "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Custom Academic Layout Helpers */
+@layer utilities {
+  .academic-columns {
+    column-count: 2;
+    column-gap: 2rem;
+    column-fill: auto;
+  }
+  
+  /* Base separated page style for screen preview */
+  .separated-page {
+    box-sizing: border-box;
+  }
+
+  /* Direct PDF compiler helper selector */
+  .pdf-download-active .separated-page {
+    width: 21cm !important;
+    max-width: 21cm !important;
+    height: 29.7cm !important;
+    min-height: 29.7cm !important;
+    padding: 2.0cm !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-sizing: border-box !important;
+    page-break-after: always !important;
+    break-after: page !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    background: #ffffff !important;
+    overflow: hidden !important;
+  }
+
+  @media print {
+    /* Hide standard browser URL, date, and page title print headers / footers */
+    @page {
+      size: A4 portrait;
+      margin: 0 !important;
+    }
+    
+    html, body {
+      margin: 0 !important;
+      padding: 0 !important;
+      background: #ffffff !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    /* Strip all text editor rings, outlines, dashed margins, and interactive highlights */
+    [contenteditable="true"], 
+    [contenteditable="contenteditable"],
+    .ring-2,
+    .ring-dashed,
+    .ring-blue-500 {
+      outline: none !important;
+      border: none !important;
+      box-shadow: none !important;
+      background: transparent !important;
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+      margin: 0 !important;
+    }
+
+    .bg-blue-50\/10 {
+      background-color: transparent !important;
+    }
+
+    /* Ensure paper text color has strong, exact contrast on white sheet */
+    .separated-page h1,
+    .separated-page h2,
+    .separated-page h3,
+    .separated-page h4,
+    .separated-page p,
+    .separated-page span,
+    .separated-page div {
+      color: inherit !important;
+      text-shadow: none !important;
+    }
+
+    .no-print {
+      display: none !important;
+    }
+    .print-only {
+      display: block !important;
+    }
+    .print-page {
+      box-shadow: none !important;
+      border: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      max-width: 100% !important;
+      width: 100% !important;
+      background: transparent !important;
+    }
+    
+    /* Perfect multi-page PDF generation styling */
+    .separated-page {
+      page-break-after: always !important;
+      break-after: page !important;
+      box-shadow: none !important;
+      border: none !important;
+      margin-top: 0 !important;
+      margin-bottom: 0 !important;
+      padding: 2cm !important;
+      min-height: 29.7cm !important;
+      height: 29.7cm !important;
+      overflow: hidden !important;
+      page-break-inside: avoid !important;
+      break-inside: avoid !important;
+      background: #ffffff !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+  }
+}
+

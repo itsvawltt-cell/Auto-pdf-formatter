@@ -1,0 +1,6 @@
+{
+  "name": "Academic Document Formatter",
+  "description": "An AI-powered academic paper reformatter and metadata printer for Darsgah-e-Ahlebait journals JNS, JBS, and JIS, exporting to perfect PDF-ready web layout and Word DOCX formats.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
